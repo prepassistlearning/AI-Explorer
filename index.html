@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joining Room — Kallanum Policum</title>
+  <script>
+    (function() {
+      const parts = location.pathname.split('/').filter(Boolean);
+      const roomIdx = parts.findIndex(p => p.toLowerCase() === 'room');
+      const code = roomIdx >= 0 && parts[roomIdx + 1] ? parts[roomIdx + 1].toUpperCase() : '';
+      const target = code ? `/?room=${encodeURIComponent(code)}` : '/';
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p>Opening Kallanum Policum room...</p>
+</body>
+</html>
